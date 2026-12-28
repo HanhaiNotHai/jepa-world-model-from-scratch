@@ -8,16 +8,19 @@ import numpy as np
 
 # Step 1 - init_env_state
 import torch
+from torch import Tensor
 
 
-def init_env_state(room_size: int = 8, seed: int | None = None) -> torch.Tensor:
+def init_env_state(room_size: int = 8, seed: int | None = None) -> Tensor:
     '''Initialize a random agent position state inside a square 2D room...'''
 
     torch.manual_seed(seed or room_size)
     return torch.randint(0, room_size, (2,), dtype=torch.float32)
 
-# Step 2 - apply_action (not yet solved)
-# TODO: implement
+# Step 2 - apply_action
+def apply_action(state: torch.Tensor, action: int, room_size: int = 8) -> torch.Tensor:
+    # TODO: Apply a discrete action to the agent state with wall clamping.
+    pass
 
 # Step 3 - render_observation (not yet solved)
 # TODO: implement
