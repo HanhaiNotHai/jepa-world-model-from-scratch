@@ -41,11 +41,18 @@ def env_reset(room_size: int = 8, seed: int | None = None) -> tuple[Tensor, Tens
 
     return (state := init_env_state(room_size, seed)), render_observation(state, room_size)
 
-# Step 5 - env_step (not yet solved)
-# TODO: implement
+# Step 5 - env_step
+def env_step(state: Tensor, action: int, room_size: int = 8) -> tuple[Tensor, Tensor]:
+    '''Advance the env by one action; return (next_state, next_observation).'''
 
-# Step 6 - collect_random_transitions (not yet solved)
-# TODO: implement
+    return (next_state := apply_action(state, action, room_size)), render_observation(
+        next_state, room_size
+    )
+
+# Step 6 - collect_random_transitions
+def collect_random_transitions(num_transitions: int, room_size: int = 8, seed: int = 0) -> dict:
+    # TODO: collect a dataset of (obs, action, next_obs, state, next_state) transitions...
+    pass
 
 # Step 7 - build_transition_dataset (not yet solved)
 # TODO: implement
