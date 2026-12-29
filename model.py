@@ -168,11 +168,16 @@ def encoder_forward(obs: Tensor, encoder_params: dict[str, Tensor]) -> Tensor:
         encoder_params['fc_b'],
     )
 
-# Step 10 - init_target_encoder (not yet solved)
-# TODO: implement
+# Step 10 - init_target_encoder
+def init_target_encoder(encoder_params: dict[str, Tensor]):
+    '''Create the EMA target encoder by deep-copying the online encoder params.'''
 
-# Step 11 - ema_update (not yet solved)
-# TODO: implement
+    return {k: v.detach().clone() for k, v in encoder_params.items()}
+
+# Step 11 - ema_update
+def ema_update(target_params: dict, encoder_params: dict, tau: float = 0.99) -> dict:
+    # TODO: Refresh target encoder params via EMA of the online encoder.
+    pass
 
 # Step 12 - encode_batch (not yet solved)
 # TODO: implement
