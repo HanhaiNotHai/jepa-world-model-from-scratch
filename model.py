@@ -87,8 +87,55 @@ def build_transition_dataset(num_transitions: int = 512, room_size: int = 8, see
 
     return collect_random_transitions(num_transitions, room_size, seed)
 
-# Step 8 - init_encoder_params (not yet solved)
-# TODO: implement
+# Step 8 - init_encoder_params
+def init_encoder_params(
+    obs_channels: int = 1, room_size: int = 8, latent_dim: int = 32, seed: int = 0
+):
+    '''Initialize parameters of a small CNN encoder that maps pixel observations to latent embeddings.'''
+
+    torch.manual_seed(seed)
+
+    conv1_channels = 16
+    conv1_kernel = 3
+    conv1_stride = 1
+    conv1_padding = 1
+
+    conv2_channels = 32
+    conv2_kernel = 3
+    conv2_stride = 2
+    conv2_padding = 1
+
+    def conv_h(h: int, k: int = 3, s: int = 2, p: int = 1):
+        return (h + 2 * p - k) // s + 1
+
+    h = w = conv_h(
+        conv_h(
+            room_size,
+            conv1_kernel,
+            conv1_stride,
+            conv1_padding,
+        ),
+        conv2_kernel,
+        conv2_stride,
+        conv2_padding,
+    )
+    fc_in = conv2_channels * h * w
+
+    conv1_w = torch.randn(conv1_channels, obs_channels, conv1_kernel, conv1_kernel) * 0.1
+    conv1_b = torch.zeros(conv1_channels)
+    conv2_w = torch.randn(conv2_channels, conv1_channels, conv2_kernel, conv2_kernel) * 0.1
+    conv2_b = torch.zeros(conv2_channels)
+    fc_w = torch.randn(latent_dim, fc_in) * 0.1
+    fc_b = torch.zeros(latent_dim)
+
+    return {
+        'conv1_w': conv1_w.requires_grad_(),
+        'conv1_b': conv1_b.requires_grad_(),
+        'conv2_w': conv2_w.requires_grad_(),
+        'conv2_b': conv2_b.requires_grad_(),
+        'fc_w': fc_w.requires_grad_(),
+        'fc_b': fc_b.requires_grad_(),
+    }
 
 # Step 9 - encoder_forward (not yet solved)
 # TODO: implement
