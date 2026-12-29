@@ -244,12 +244,15 @@ def predict_next_embedding(
     return predictor_forward(embeddings, actions, predictor_params)
 
 # Step 17 - prediction_loss
-def prediction_loss(predicted: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
-    # TODO: Compute the JEPA prediction loss as mean squared error...
-    pass
+def prediction_loss(predicted: Tensor, target: Tensor) -> Tensor:
+    '''Compute the JEPA prediction loss as mean squared error...'''
 
-# Step 18 - variance_loss (not yet solved)
-# TODO: implement
+    return F.mse_loss(predicted, target)
+
+# Step 18 - variance_loss
+def variance_loss(embeddings: torch.Tensor, gamma: float = 1.0, eps: float = 1e-4) -> torch.Tensor:
+    # TODO: Compute VICReg variance hinge loss encouraging each dim std >= gamma.
+    pass
 
 # Step 19 - covariance_loss (not yet solved)
 # TODO: implement
