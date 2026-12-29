@@ -50,9 +50,36 @@ def env_step(state: Tensor, action: int, room_size: int = 8) -> tuple[Tensor, Te
     )
 
 # Step 6 - collect_random_transitions
-def collect_random_transitions(num_transitions: int, room_size: int = 8, seed: int = 0) -> dict:
-    # TODO: collect a dataset of (obs, action, next_obs, state, next_state) transitions...
-    pass
+def collect_random_transitions(num_transitions: int, room_size: int = 8, seed: int = 0):
+    '''collect a dataset of (obs, action, next_obs, state, next_state) transitions...'''
+
+    torch.manual_seed(seed)
+
+    state, obs = env_reset(room_size, seed)
+
+    observations = torch.empty(num_transitions, 1, room_size, room_size, dtype=torch.float32)
+    next_observations = torch.empty(num_transitions, 1, room_size, room_size, dtype=torch.float32)
+    actions = torch.empty(num_transitions, dtype=torch.long)
+    states = torch.empty(num_transitions, 2, dtype=torch.float32)
+    next_states = torch.empty(num_transitions, 2, dtype=torch.float32)
+
+    for i in range(num_transitions):
+        act = torch.randint(0, 4, ())
+        observations[i] = obs
+        states[i] = state
+        actions[i] = act
+
+        state, obs = env_step(state, act, room_size)
+        next_states[i] = state
+        next_observations[i] = obs
+
+    return {
+        'observations': observations,
+        'next_observations': next_observations,
+        'actions': actions,
+        'states': states,
+        'next_states': next_states,
+    }
 
 # Step 7 - build_transition_dataset (not yet solved)
 # TODO: implement
