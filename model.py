@@ -183,11 +183,16 @@ def ema_update(
 
     return {k: tau * target_params[k] + (1 - tau) * encoder_params[k] for k in target_params}
 
-# Step 12 - encode_batch (not yet solved)
-# TODO: implement
+# Step 12 - encode_batch
+def encode_batch(obs: Tensor, encoder_params: dict[str, Tensor]) -> Tensor:
+    '''Batch-encode observations into latent embeddings using encoder params.'''
 
-# Step 13 - init_predictor_params (not yet solved)
-# TODO: implement
+    return encoder_forward(obs, encoder_params)
+
+# Step 13 - init_predictor_params
+def init_predictor_params(latent_dim: int = 32, action_dim: int = 4, hidden_dim: int = 64, seed: int = 0) -> dict:
+    # TODO: Initialize and return a dict of MLP predictor parameters.
+    pass
 
 # Step 14 - embed_action (not yet solved)
 # TODO: implement
