@@ -268,12 +268,17 @@ def covariance_loss(embeddings: Tensor) -> Tensor:
     return (cov.pow(2).sum() - cov.diagonal().pow(2).sum()) / D
 
 # Step 20 - vicreg_regularizer
-def vicreg_regularizer(embeddings: torch.Tensor, var_weight: float = 1.0, cov_weight: float = 0.04, gamma: float = 1.0) -> torch.Tensor:
-    # TODO: Combine variance and covariance terms into the VICReg regularizer...
-    pass
+def vicreg_regularizer(
+    embeddings: Tensor, var_weight: float = 1.0, cov_weight: float = 0.04, gamma: float = 1.0
+) -> Tensor:
+    "''Combine variance and covariance terms into the VICReg regularizer...''"
 
-# Step 21 - jepa_loss (not yet solved)
-# TODO: implement
+    return var_weight * variance_loss(embeddings, gamma) + cov_weight * covariance_loss(embeddings)
+
+# Step 21 - jepa_loss
+def jepa_loss(predicted: torch.Tensor, target: torch.Tensor, online_embeddings: torch.Tensor, pred_weight: float = 1.0, var_weight: float = 1.0, cov_weight: float = 0.04) -> torch.Tensor:
+    # TODO: Compose the full JEPA objective from prediction and VICReg terms...
+    pass
 
 # Step 22 - collapse_metric (not yet solved)
 # TODO: implement
