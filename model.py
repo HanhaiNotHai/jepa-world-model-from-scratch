@@ -291,12 +291,15 @@ def jepa_loss(
     )
 
 # Step 22 - collapse_metric
-def collapse_metric(embeddings: torch.Tensor) -> torch.Tensor:
-    # TODO: Measure collapse as the mean of per-dimension batch stds
-    pass
+def collapse_metric(embeddings: Tensor) -> Tensor:
+    '''Measure collapse as the mean of per-dimension batch stds'''
 
-# Step 23 - jepa_training_step (not yet solved)
-# TODO: implement
+    return embeddings.std(dim=0).mean()
+
+# Step 23 - jepa_training_step
+def jepa_training_step(batch: dict, encoder_params: dict, target_params: dict, predictor_params: dict, lr: float = 1e-3, tau: float = 0.99) -> tuple[dict, dict, dict, float, float]:
+    # TODO: Perform one full JEPA gradient update on a batch of transitions
+    pass
 
 # Step 24 - train_jepa (not yet solved)
 # TODO: implement
