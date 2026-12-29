@@ -250,12 +250,17 @@ def prediction_loss(predicted: Tensor, target: Tensor) -> Tensor:
     return F.mse_loss(predicted, target)
 
 # Step 18 - variance_loss
-def variance_loss(embeddings: torch.Tensor, gamma: float = 1.0, eps: float = 1e-4) -> torch.Tensor:
-    # TODO: Compute VICReg variance hinge loss encouraging each dim std >= gamma.
-    pass
+def variance_loss(embeddings: Tensor, gamma: float = 1.0, eps: float = 1e-4) -> Tensor:
+    '''Compute VICReg variance hinge loss encouraging each dim std >= gamma.'''
 
-# Step 19 - covariance_loss (not yet solved)
-# TODO: implement
+    var = embeddings.var(dim=0)
+    std = torch.sqrt(var + eps)
+    return torch.mean(torch.relu(gamma - std))
+
+# Step 19 - covariance_loss
+def covariance_loss(embeddings: torch.Tensor) -> torch.Tensor:
+    # TODO: Implement `covariance_loss` to compute the VICReg covariance regularization from embeddings.
+    pass
 
 # Step 20 - vicreg_regularizer (not yet solved)
 # TODO: implement
