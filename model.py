@@ -212,12 +212,15 @@ def init_predictor_params(
     }
 
 # Step 14 - embed_action
-def embed_action(actions: torch.Tensor, predictor_params: dict) -> torch.Tensor:
-    # TODO: Embed discrete actions into continuous vectors via a learned action embedding table.
-    pass
+def embed_action(actions: Tensor, predictor_params: dict[str, Tensor]) -> Tensor:
+    '''Embed discrete actions into continuous vectors via a learned action embedding table.'''
 
-# Step 15 - predictor_forward (not yet solved)
-# TODO: implement
+    return predictor_params['action_embed_w'][actions]
+
+# Step 15 - predictor_forward
+def predictor_forward(embeddings: torch.Tensor, actions: torch.Tensor, predictor_params: dict) -> torch.Tensor:
+    # TODO: Implement predictor_forward, the forward pass of the action-conditioned dynamics predictor.
+    pass
 
 # Step 16 - predict_next_embedding (not yet solved)
 # TODO: implement
