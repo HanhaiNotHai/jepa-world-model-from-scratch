@@ -218,12 +218,27 @@ def embed_action(actions: Tensor, predictor_params: dict[str, Tensor]) -> Tensor
     return predictor_params['action_embed_w'][actions]
 
 # Step 15 - predictor_forward
-def predictor_forward(embeddings: torch.Tensor, actions: torch.Tensor, predictor_params: dict) -> torch.Tensor:
-    # TODO: Implement predictor_forward, the forward pass of the action-conditioned dynamics predictor.
-    pass
+def predictor_forward(
+    embeddings: Tensor, actions: Tensor, predictor_params: dict[str, Tensor]
+) -> Tensor:
+    '''Implement predictor_forward, the forward pass of the action-conditioned dynamics predictor.'''
 
-# Step 16 - predict_next_embedding (not yet solved)
-# TODO: implement
+    return F.linear(
+        F.relu(
+            F.linear(
+                torch.cat([embeddings, embed_action(actions, predictor_params)], dim=-1),
+                predictor_params['fc1_w'],
+                predictor_params['fc1_b'],
+            )
+        ),
+        predictor_params['fc2_w'],
+        predictor_params['fc2_b'],
+    )
+
+# Step 16 - predict_next_embedding
+def predict_next_embedding(embeddings: torch.Tensor, actions: torch.Tensor, predictor_params: dict) -> torch.Tensor:
+    # TODO: Predict the next latent embedding given current embeddings and actions...
+    pass
 
 # Step 17 - prediction_loss (not yet solved)
 # TODO: implement
