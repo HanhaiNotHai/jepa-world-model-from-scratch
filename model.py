@@ -140,9 +140,33 @@ def init_encoder_params(
     }
 
 # Step 9 - encoder_forward
-def encoder_forward(obs: torch.Tensor, encoder_params: dict) -> torch.Tensor:
-    # TODO: Run a small two-layer CNN that maps pixel observations to latent embeddings.
-    pass
+import torch.nn.functional as F
+
+
+def encoder_forward(obs: Tensor, encoder_params: dict[str, Tensor]) -> Tensor:
+    '''Run a small two-layer CNN that maps pixel observations to latent embeddings.'''
+
+    return F.linear(
+        F.relu(
+            F.conv2d(
+                F.relu(
+                    F.conv2d(
+                        obs,
+                        encoder_params['conv1_w'],
+                        encoder_params['conv1_b'],
+                        conv1_stride,
+                        conv1_padding,
+                    )
+                ),
+                encoder_params['conv2_w'],
+                encoder_params['conv2_b'],
+                conv2_stride,
+                conv2_padding,
+            )
+        ).flatten(start_dim=1),
+        encoder_params['fc_w'],
+        encoder_params['fc_b'],
+    )
 
 # Step 10 - init_target_encoder (not yet solved)
 # TODO: implement
