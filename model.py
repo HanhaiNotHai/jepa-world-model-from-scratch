@@ -297,9 +297,53 @@ def collapse_metric(embeddings: Tensor) -> Tensor:
     return embeddings.std(dim=0).mean()
 
 # Step 23 - jepa_training_step
-def jepa_training_step(batch: dict, encoder_params: dict, target_params: dict, predictor_params: dict, lr: float = 1e-3, tau: float = 0.99) -> tuple[dict, dict, dict, float, float]:
-    # TODO: Perform one full JEPA gradient update on a batch of transitions
-    pass
+def jepa_training_step(
+    batch: dict[str, Tensor],
+    encoder_params: dict[str, Tensor],
+    target_params: dict[str, Tensor],
+    predictor_params: dict[str, Tensor],
+    lr: float = 1e-3,
+    tau: float = 0.99,
+):
+    """Perform one full JEPA gradient update on a batch of transitions."""
+
+    def make_leaf_params(params: dict[str, Tensor]):
+        return {k: p.detach().clone().requires_grad_(True) for k, p in params.items()}
+
+    def sgd_update(params: dict[str, Tensor], learning_rate: float):
+        updated = {}
+        for k, p in params.items():
+            value = p - learning_rate * p.grad if p.grad is not None else p
+            updated[k] = value.detach().requires_grad_(True)
+        return updated
+
+    encoder_params = make_leaf_params(encoder_params)
+    predictor_params = make_leaf_params(predictor_params)
+
+    online = encode_batch(batch['observations'], encoder_params)
+
+    with torch.no_grad():
+        target = encode_batch(batch['next_observations'], target_params)
+
+    predicted = predict_next_embedding(online, batch['actions'], predictor_params)
+
+    loss = jepa_loss(predicted, target, online)
+    loss.backward()
+
+    updated_encoder_params = sgd_update(encoder_params, lr)
+    updated_predictor_params = sgd_update(predictor_params, lr)
+
+    updated_target_params = ema_update(target_params, updated_encoder_params, tau)
+
+    collapse_value = collapse_metric(online.detach())
+
+    return (
+        updated_encoder_params,
+        updated_target_params,
+        updated_predictor_params,
+        loss.item(),
+        collapse_value.item(),
+    )
 
 # Step 24 - train_jepa (not yet solved)
 # TODO: implement
