@@ -175,9 +175,13 @@ def init_target_encoder(encoder_params: dict[str, Tensor]):
     return {k: v.detach().clone() for k, v in encoder_params.items()}
 
 # Step 11 - ema_update
-def ema_update(target_params: dict, encoder_params: dict, tau: float = 0.99) -> dict:
-    # TODO: Refresh target encoder params via EMA of the online encoder.
-    pass
+@torch.inference_mode()
+def ema_update(
+    target_params: dict[str, Tensor], encoder_params: dict[str, Tensor], tau: float = 0.99
+):
+    '''Refresh target encoder params via EMA of the online encoder.'''
+
+    return {k: tau * target_params[k] + (1 - tau) * encoder_params[k] for k in target_params}
 
 # Step 12 - encode_batch (not yet solved)
 # TODO: implement
